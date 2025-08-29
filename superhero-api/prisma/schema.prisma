@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Superhero {
+  id                String   @id @default(uuid())
+  nickname          String   @unique
+  realName          String
+  originDescription String
+  superpowers       Superpower[]
+  catchPhrase       String
+  images            Image[]
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Image {
+  id          String   @id @default(uuid())
+  url         String
+  filename    String
+  superheroId String
+  superhero   Superhero @relation(fields: [superheroId], references: [id], onDelete: Cascade)
+}
+
+model Superpower {
+  id          String   @id @default(uuid())
+  name        String
+  superheroId String
+  superhero   Superhero @relation(fields: [superheroId], references: [id], onDelete: Cascade)
+}
